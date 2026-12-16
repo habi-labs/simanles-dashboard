@@ -16,6 +16,7 @@ export const siteInfo = {
   whatsappUrl: 'https://wa.me/6285606010070',
   email: 'sangsirojulillah1@gmail.com',
   emailHref: 'mailto:sangsirojulillah1@gmail.com',
+  loginUrl: 'https://sangsirojulillah.site/login',
   mapsUrl:
     'https://maps.google.com/maps?ll=-7.396523,112.597361&z=15&t=m&hl=id&gl=ID&mapclient=embed&cid=15323282636292692224',
   mapsEmbedUrl:
