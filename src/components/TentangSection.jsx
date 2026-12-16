@@ -75,18 +75,27 @@ export function TentangSection() {
                   {fasilitasPhotos.map((photo) => (
                     <div
                       key={photo.url}
-                      className="group relative overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-br from-[#e8f5fe] via-[#f4faff] to-[#d6ecfd] bg-grid-subtle transition-all hover:border-brand/50 hover:shadow-md"
+                      className="group relative overflow-hidden rounded-xl border border-primary/20 bg-gradient-to-br from-[#083c77] via-[#1169b5] to-[#25adfb] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                     >
+                      {/* Subtle grid texture & warm studio spotlight behind cutout */}
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-brand/20 blur-2xl"
+                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_80%,rgba(255,255,255,0.34),transparent_65%)]"
                       />
-                      <div className="relative aspect-[16/9] overflow-hidden">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.8)_1px,transparent_1px)] [background-size:16px_16px]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#083c77]/45 to-transparent"
+                      />
+                      <div className="relative aspect-[16/10] overflow-hidden pt-2">
                         <img
                           src={photo.url}
                           alt={photo.title}
                           loading="lazy"
-                          className="h-full w-full object-cover object-bottom transition-transform duration-300 group-hover:scale-105"
+                          className="h-full w-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(4,32,68,0.5)] transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
                     </div>
