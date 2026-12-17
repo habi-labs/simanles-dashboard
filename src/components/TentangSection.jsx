@@ -1,5 +1,20 @@
 import { useState } from 'react'
-import { Building2, CheckCircle2, MapPin, Target, User } from 'lucide-react'
+import {
+  BookOpen,
+  Building2,
+  Car,
+  Droplets,
+  GraduationCap,
+  Languages,
+  Library,
+  MapPin,
+  Monitor,
+  MoonStar,
+  Sparkles,
+  Target,
+  User,
+  UserCheck,
+} from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import {
   Card,
@@ -18,6 +33,18 @@ import {
   strukturOrganisasi,
   visiMisi,
 } from '@/data/siteData'
+
+const facilityIconMap = {
+  'Ruang Pembelajaran': BookOpen,
+  'Ruang Komputer': Monitor,
+  'Ruang Instruktur': UserCheck,
+  'Ruang Lab Bahasa': Languages,
+  'Ruang Baca': Library,
+  Toilet: Sparkles,
+  'Kamar Mandi': Droplets,
+  Musolla: MoonStar,
+  'Area Parkir': Car,
+}
 
 function DirectorAvatar() {
   const [failed, setFailed] = useState(false)
@@ -62,68 +89,100 @@ export function TentangSection() {
 
         <TabsContent value="profil">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
-            <Card className="flex flex-col lg:col-span-7">
-              <CardHeader className="pb-4">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-brand/25 bg-secondary/60 p-2 shadow-xs">
+            <Card className="flex flex-col overflow-hidden border-primary/15 lg:col-span-7">
+              <div className="ssl-gradient px-6 py-5 text-white">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white p-1.5 shadow-md">
                     <img
                       src="/favicon.png"
                       alt={`Logo ${siteInfo.name}`}
                       className="h-full w-full object-contain"
                     />
                   </div>
-                  <div>
-                    <Badge variant="brand" className="mb-1.5">
+                  <div className="min-w-0">
+                    <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-sky-50">
                       {siteInfo.shortName} • Sidoarjo
-                    </Badge>
-                    <CardTitle className="text-xl">
+                    </span>
+                    <h3 className="mt-1.5 text-lg font-bold leading-snug text-white sm:text-xl">
                       Profil {siteInfo.name}
-                    </CardTitle>
-                    <CardDescription className="mt-0.5">
-                      {siteInfo.tagline}
-                    </CardDescription>
+                    </h3>
+                    <p className="text-xs text-sky-100">{siteInfo.tagline}</p>
                   </div>
                 </div>
-              </CardHeader>
+              </div>
 
-              <CardContent className="flex flex-1 flex-col justify-between gap-5 text-sm leading-relaxed text-muted-foreground">
-                <div className="space-y-3.5">
-                  {profilParagraphs.map((paragraph) => (
-                    <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              <CardContent className="flex flex-1 flex-col justify-between gap-6 p-6">
+                <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
+                  {profilParagraphs.map((paragraph, idx) => (
+                    <p
+                      key={paragraph.slice(0, 24)}
+                      className={
+                        idx === 0
+                          ? 'border-l-2 border-brand pl-3.5 font-medium text-foreground/90'
+                          : ''
+                      }
+                    >
+                      {paragraph}
+                    </p>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap gap-2 border-t pt-4">
-                  <Badge variant="secondary">Jenjang TK – SMA</Badge>
-                  <Badge variant="secondary">Kursus Bahasa Inggris &amp; Komputer</Badge>
-                  <Badge variant="secondary">{cabangList.length} Cabang Aktif</Badge>
+                <div className="grid grid-cols-3 gap-3 border-t pt-5">
+                  <div className="rounded-lg bg-background p-3 text-center">
+                    <p className="text-sm font-bold text-primary">TK – SMA</p>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">
+                      Bimbel Akademik
+                    </p>
+                  </div>
+                  <div className="rounded-lg bg-background p-3 text-center">
+                    <p className="text-sm font-bold text-primary">2 Kursus</p>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">
+                      Inggris &amp; Komputer
+                    </p>
+                  </div>
+                  <div className="rounded-lg bg-background p-3 text-center">
+                    <p className="text-sm font-bold text-primary">
+                      {cabangList.length} Cabang
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">
+                      Kab. Sidoarjo
+                    </p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="flex flex-col lg:col-span-5">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg">
-                  <Building2 className="h-5 w-5 text-brand" />
-                  Fasilitas Lembaga
-                </CardTitle>
+            <Card className="flex flex-col border-primary/15 lg:col-span-5">
+              <CardHeader className="border-b bg-secondary/35 pb-4">
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle className="flex items-center gap-2 text-lg">
+                    <Building2 className="h-5 w-5 text-brand" />
+                    Fasilitas Lembaga
+                  </CardTitle>
+                  <Badge variant="brand">{fasilitas.length} Sarana</Badge>
+                </div>
                 <CardDescription>
                   Sarana penunjang untuk mendukung kenyamanan dan efektivitas belajar.
                 </CardDescription>
               </CardHeader>
-              <CardContent className="flex-1">
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                  {fasilitas.map((item, idx) => (
-                    <div
-                      key={item}
-                      className={`flex items-center gap-2.5 rounded-lg border bg-background px-3 py-2.5 text-sm font-medium text-foreground ${
-                        idx === fasilitas.length - 1 ? 'sm:col-span-2 lg:col-span-1 xl:col-span-2' : ''
-                      }`}
-                    >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-brand" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
+              <CardContent className="flex-1 p-5">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {fasilitas.map((item, idx) => {
+                    const Icon = facilityIconMap[item] || GraduationCap
+                    return (
+                      <div
+                        key={item}
+                        className={`flex items-center gap-3 rounded-xl border bg-background px-3.5 py-3 text-sm font-medium text-foreground transition-colors hover:border-brand/50 hover:bg-secondary/35 ${
+                          idx === fasilitas.length - 1 ? 'sm:col-span-2' : ''
+                        }`}
+                      >
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        <span className="leading-snug">{item}</span>
+                      </div>
+                    )
+                  })}
                 </div>
               </CardContent>
             </Card>
