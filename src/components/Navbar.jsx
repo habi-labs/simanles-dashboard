@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { GraduationCap, LogIn, Menu, X } from 'lucide-react'
+import { GraduationCap, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { siteInfo } from '@/data/siteData'
 
@@ -86,25 +86,17 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href={siteInfo.loginUrl} target="_blank" rel="noreferrer">
-              <LogIn className="h-4 w-4" />
-              Login
-            </a>
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="lg:hidden"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </Button>
-        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          className="lg:hidden"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </Button>
       </div>
 
         <div aria-hidden="true" className="h-[2px] w-full bg-transparent">
@@ -155,20 +147,6 @@ export function Navbar() {
             </a>
           ))}
         </nav>
-
-        <div className="border-t p-4">
-          <Button asChild className="w-full">
-            <a
-              href={siteInfo.loginUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMobileOpen(false)}
-            >
-              <LogIn className="h-4 w-4" />
-              Login Portal
-            </a>
-          </Button>
-        </div>
       </aside>
     </>
   )

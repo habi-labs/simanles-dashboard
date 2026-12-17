@@ -1,7 +1,7 @@
 import {
-  ArrowRight,
   BookOpen,
   CheckCircle2,
+  LogIn,
   MapPin,
   Users,
 } from 'lucide-react'
@@ -55,9 +55,13 @@ export function Hero() {
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button asChild size="lg">
-                <a href="#pendaftaran">
-                  Daftar Siswa Baru
-                  <ArrowRight className="h-4 w-4" />
+                <a
+                  href={siteInfo.loginUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <LogIn className="h-4 w-4" />
+                  Login
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg">
