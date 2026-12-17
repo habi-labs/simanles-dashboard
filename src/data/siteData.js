@@ -401,13 +401,6 @@ export const prestasiList = [
   },
 ]
 
-export const fasilitasPhotos = [
-  { title: 'Ruang Pembelajaran LKP SSL', url: '/images/fasilitas-clean-1.png' },
-  { title: 'Suasana Belajar Nyaman', url: '/images/fasilitas-clean-2.png' },
-  { title: 'Fasilitas Kelas & Pendampingan', url: '/images/fasilitas-clean-3.png' },
-  { title: 'Lingkungan Belajar Bersih', url: '/images/fasilitas-clean-4.png' },
-]
-
 export const prestasiPhotos = [
   { title: 'Dokumentasi Prestasi Siswa 1', url: '/images/prestasi-1.jpeg' },
   { title: 'Dokumentasi Prestasi Siswa 2', url: '/images/prestasi-2.jpeg' },

@@ -13,7 +13,6 @@ import { Reveal } from '@/components/Reveal'
 import {
   cabangList,
   fasilitas,
-  fasilitasPhotos,
   profilParagraphs,
   siteInfo,
   strukturOrganisasi,
@@ -62,51 +61,49 @@ export function TentangSection() {
         </TabsList>
 
         <TabsContent value="profil">
-          <div className="grid gap-6 lg:grid-cols-12">
-            <Card className="lg:col-span-7">
-              <CardHeader>
-                <CardTitle className="text-lg">Profil LKP Sang Siroju Lillah</CardTitle>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+            <Card className="flex flex-col lg:col-span-7">
+              <CardHeader className="pb-4">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-brand/25 bg-secondary/60 p-2 shadow-xs">
+                    <img
+                      src="/favicon.png"
+                      alt={`Logo ${siteInfo.name}`}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div>
+                    <Badge variant="brand" className="mb-1.5">
+                      {siteInfo.shortName} • Sidoarjo
+                    </Badge>
+                    <CardTitle className="text-xl">
+                      Profil {siteInfo.name}
+                    </CardTitle>
+                    <CardDescription className="mt-0.5">
+                      {siteInfo.tagline}
+                    </CardDescription>
+                  </div>
+                </div>
               </CardHeader>
-              <CardContent className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-                {profilParagraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-                ))}
-                <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
-                  {fasilitasPhotos.map((photo) => (
-                    <div
-                      key={photo.url}
-                      className="group relative overflow-hidden rounded-xl border border-primary/20 bg-gradient-to-br from-[#083c77] via-[#1169b5] to-[#25adfb] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-                    >
-                      {/* Subtle grid texture & warm studio spotlight behind cutout */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_80%,rgba(255,255,255,0.34),transparent_65%)]"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.8)_1px,transparent_1px)] [background-size:16px_16px]"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#083c77]/45 to-transparent"
-                      />
-                      <div className="relative aspect-[16/10] overflow-hidden pt-2">
-                        <img
-                          src={photo.url}
-                          alt={photo.title}
-                          loading="lazy"
-                          className="h-full w-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(4,32,68,0.5)] transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                    </div>
+
+              <CardContent className="flex flex-1 flex-col justify-between gap-5 text-sm leading-relaxed text-muted-foreground">
+                <div className="space-y-3.5">
+                  {profilParagraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 24)}>{paragraph}</p>
                   ))}
+                </div>
+
+                <div className="flex flex-wrap gap-2 border-t pt-4">
+                  <Badge variant="secondary">Jenjang TK – SMA</Badge>
+                  <Badge variant="secondary">Kursus Bahasa Inggris &amp; Komputer</Badge>
+                  <Badge variant="secondary">{cabangList.length} Cabang Aktif</Badge>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="lg:col-span-5">
+            <Card className="flex flex-col lg:col-span-5">
               <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 text-lg">
                   <Building2 className="h-5 w-5 text-brand" />
                   Fasilitas Lembaga
                 </CardTitle>
@@ -114,12 +111,14 @@ export function TentangSection() {
                   Sarana penunjang untuk mendukung kenyamanan dan efektivitas belajar.
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-                  {fasilitas.map((item) => (
+              <CardContent className="flex-1">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  {fasilitas.map((item, idx) => (
                     <div
                       key={item}
-                      className="flex items-center gap-2.5 rounded-lg border bg-background px-3 py-2 text-sm font-medium text-foreground"
+                      className={`flex items-center gap-2.5 rounded-lg border bg-background px-3 py-2.5 text-sm font-medium text-foreground ${
+                        idx === fasilitas.length - 1 ? 'sm:col-span-2 lg:col-span-1 xl:col-span-2' : ''
+                      }`}
                     >
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-brand" />
                       <span>{item}</span>
