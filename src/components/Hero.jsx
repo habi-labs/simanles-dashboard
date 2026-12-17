@@ -12,8 +12,15 @@ import { CountUp, Reveal } from '@/components/Reveal'
 import { heroStats, siteInfo } from '@/data/siteData'
 
 function renderStatValue(raw) {
-  if (raw === '7') return <CountUp target={7} duration={900} />
-  if (raw === '>90%') return <CountUp target={90} duration={1200} prefix=">" suffix="%" />
+  if (raw === '5–6') {
+    return (
+      <>
+        <CountUp target={5} duration={850} />–<CountUp target={6} duration={950} />
+      </>
+    )
+  }
+  if (raw === '7') return <CountUp target={7} duration={950} />
+  if (raw === '>90%') return <CountUp target={90} duration={1250} prefix=">" suffix="%" />
   if (raw === '3+') return <CountUp target={3} duration={900} suffix="+" />
   return raw
 }

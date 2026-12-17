@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Award, BookOpen, HeartHandshake, Medal, School, Trophy } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -10,9 +10,71 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { prestasiList, prestasiPhotos } from '@/data/siteData'
-import { Reveal } from '@/components/Reveal'
+import { CountUp, Reveal } from '@/components/Reveal'
 
 const icons = [School, Trophy, Medal, Award, BookOpen, HeartHandshake]
+
+function SatisfactionRing() {
+  const ref = useRef(null)
+  const [filled, setFilled] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setFilled(true)
+          observer.unobserve(el)
+        }
+      },
+      { threshold: 0.25 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const radius = 32
+  const circumference = 2 * Math.PI * radius
+  const dashOffset = filled ? circumference * (1 - 0.92) : circumference
+
+  return (
+    <div ref={ref} className="relative flex h-20 w-20 shrink-0 items-center justify-center">
+      <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+        <defs>
+          <linearGradient id="ssl-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#083c77" />
+            <stop offset="100%" stopColor="#25adfb" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="40"
+          cy="40"
+          r={radius}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="7"
+          className="text-brand/20"
+        />
+        <circle
+          cx="40"
+          cy="40"
+          r={radius}
+          fill="none"
+          stroke="url(#ssl-ring-grad)"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={dashOffset}
+          className="transition-[stroke-dashoffset] duration-1000 ease-out"
+        />
+      </svg>
+      <span className="absolute text-sm font-extrabold tracking-tight text-primary">
+        <CountUp target={90} duration={1100} prefix=">" suffix="%" startOnView />
+      </span>
+    </div>
+  )
+}
 
 export function PrestasiSection() {
   const [activePhoto, setActivePhoto] = useState(null)
@@ -32,18 +94,19 @@ export function PrestasiSection() {
             </p>
           </Reveal>
 
-          <Reveal variant="right" delay={100} className="w-full lg:w-auto lg:max-w-sm">
-            <Card className="border-brand/30 bg-secondary/70">
-              <CardContent className="flex items-center gap-4 p-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ssl-gradient text-base font-extrabold text-white">
-                  &gt;90%
-                </div>
+          <Reveal variant="right" delay={100} className="w-full lg:w-auto lg:max-w-md">
+            <Card className="border-brand/30 bg-gradient-to-br from-card via-secondary/60 to-accent/60 shadow-xs">
+              <CardContent className="flex items-center gap-4 p-4 sm:px-5">
+                <SatisfactionRing />
                 <div>
+                  <Badge variant="brand" className="mb-1 text-[10px]">
+                    Survei Tahunan
+                  </Badge>
                   <p className="text-sm font-bold text-primary">
                     Kepuasan Orang Tua &amp; Siswa
                   </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                    Berdasarkan survei tahunan layanan bimbel LKP Sang Siroju Lillah.
+                    Kepercayaan terhadap kualitas layanan bimbingan belajar LKP Sang Siroju Lillah.
                   </p>
                 </div>
               </CardContent>

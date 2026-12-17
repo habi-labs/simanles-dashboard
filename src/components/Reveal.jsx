@@ -53,12 +53,39 @@ export function Reveal({
 }
 
 /**
- * Animates a numeric value once mounted (supports prefix/suffix like ">90%" or "3+").
+ * Animates a numeric value from 0 up to target (optionally when scrolled into view).
  */
-export function CountUp({ target, duration = 1100, prefix = '', suffix = '' }) {
+export function CountUp({
+  target,
+  duration = 1100,
+  prefix = '',
+  suffix = '',
+  startOnView = false,
+}) {
+  const ref = useRef(null)
+  const [started, setStarted] = useState(!startOnView)
   const [value, setValue] = useState(0)
 
   useEffect(() => {
+    if (!startOnView) return
+    const el = ref.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStarted(true)
+          observer.unobserve(el)
+        }
+      },
+      { threshold: 0.2 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [startOnView])
+
+  useEffect(() => {
+    if (!started) return
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       setValue(target)
       return
@@ -79,10 +106,10 @@ export function CountUp({ target, duration = 1100, prefix = '', suffix = '' }) {
 
     rafId = requestAnimationFrame(step)
     return () => cancelAnimationFrame(rafId)
-  }, [target, duration])
+  }, [started, target, duration])
 
   return (
-    <span>
+    <span ref={ref}>
       {prefix}
       {value}
       {suffix}
