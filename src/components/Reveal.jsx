@@ -53,66 +53,134 @@ export function Reveal({
 }
 
 /**
- * Animates a numeric value from 0 up to target (optionally when scrolled into view).
+ * Mechanical odometer rolling-digit animation (supports numbers, prefix, suffix, and view trigger).
  */
-export function CountUp({
+export function OdometerNumber({
   target,
-  duration = 1100,
   prefix = '',
   suffix = '',
   startOnView = false,
+  duration = 1100,
 }) {
   const ref = useRef(null)
-  const [started, setStarted] = useState(!startOnView)
-  const [value, setValue] = useState(0)
+  const [active, setActive] = useState(false)
 
   useEffect(() => {
-    if (!startOnView) return
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduced) {
+      setActive(true)
+      return
+    }
+
+    if (!startOnView) {
+      const raf = requestAnimationFrame(() => setActive(true))
+      return () => cancelAnimationFrame(raf)
+    }
+
     const el = ref.current
     if (!el) return
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setStarted(true)
+          setActive(true)
           observer.unobserve(el)
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.25 }
     )
     observer.observe(el)
     return () => observer.disconnect()
   }, [startOnView])
 
+  const digits = String(target).split('')
+
+  return (
+    <span ref={ref} className="inline-flex items-baseline tabular-nums leading-none">
+      {prefix && <span>{prefix}</span>}
+      {digits.map((ch, idx) => {
+        const num = Number(ch)
+        if (Number.isNaN(num)) return <span key={idx}>{ch}</span>
+        const stepDuration = duration + idx * 140
+        return (
+          <span
+            key={idx}
+            className="relative inline-block h-[1.08em] overflow-hidden align-baseline"
+          >
+            <span
+              className="flex flex-col transition-transform ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                transitionDuration: `${stepDuration}ms`,
+                transform: active ? `translateY(-${num * 10}%)` : 'translateY(0%)',
+              }}
+            >
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => (
+                <span key={d} className="block h-[1.08em] leading-[1.08em]">
+                  {d}
+                </span>
+              ))}
+            </span>
+          </span>
+        )
+      })}
+      {suffix && <span>{suffix}</span>}
+    </span>
+  )
+}
+
+const DECODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+
+/**
+ * Progressive text-decode effect across segmented spans (preserves highlight styling).
+ */
+export function TextDecode({ segments, duration = 1200 }) {
+  const fullText = segments.map((s) => s.text).join('')
+  const [revealedCount, setRevealedCount] = useState(0)
+  const [tick, setTick] = useState(0)
+
   useEffect(() => {
-    if (!started) return
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      setValue(target)
+      setRevealedCount(fullText.length)
       return
     }
 
+    const total = fullText.length
     let start = null
     let rafId = null
 
-    function step(timestamp) {
-      if (!start) start = timestamp
-      const progress = Math.min((timestamp - start) / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setValue(Math.round(eased * target))
+    function frame(ts) {
+      if (!start) start = ts
+      const progress = Math.min((ts - start) / duration, 1)
+      setRevealedCount(Math.floor(progress * total))
+      setTick((t) => t + 1)
       if (progress < 1) {
-        rafId = requestAnimationFrame(step)
+        rafId = requestAnimationFrame(frame)
       }
     }
 
-    rafId = requestAnimationFrame(step)
+    rafId = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(rafId)
-  }, [started, target, duration])
+  }, [fullText, duration])
+
+  let globalIndex = 0
 
   return (
-    <span ref={ref}>
-      {prefix}
-      {value}
-      {suffix}
-    </span>
+    <>
+      {segments.map((seg, sIdx) => {
+        const chars = seg.text.split('').map((ch, cIdx) => {
+          const pos = globalIndex++
+          if (ch === ' ' || ch === ',' || ch === '&' || pos < revealedCount) {
+            return ch
+          }
+          // Deterministic scramble per tick so characters visibly cycle before locking
+          const glyphIdx = (pos * 7 + tick + cIdx) % DECODE_CHARS.length
+          return DECODE_CHARS[glyphIdx]
+        })
+        return (
+          <span key={sIdx} className={seg.className}>
+            {chars.join('')}
+          </span>
+        )
+      })}
+    </>
   )
 }

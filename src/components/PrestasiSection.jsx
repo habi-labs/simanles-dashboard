@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { prestasiList, prestasiPhotos } from '@/data/siteData'
-import { CountUp, Reveal } from '@/components/Reveal'
+import { OdometerNumber, Reveal } from '@/components/Reveal'
 
 const icons = [School, Trophy, Medal, Award, BookOpen, HeartHandshake]
 
@@ -70,7 +70,7 @@ function SatisfactionRing() {
         />
       </svg>
       <span className="absolute text-sm font-extrabold tracking-tight text-primary">
-        <CountUp target={90} duration={1100} prefix=">" suffix="%" startOnView />
+        <OdometerNumber target={90} duration={1200} prefix=">" suffix="%" startOnView />
       </span>
     </div>
   )

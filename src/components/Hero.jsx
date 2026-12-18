@@ -8,22 +8,30 @@ import {
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import { CountUp, Reveal } from '@/components/Reveal'
+import { OdometerNumber, Reveal, TextDecode } from '@/components/Reveal'
 import { heroStats, siteInfo } from '@/data/siteData'
 
 function renderStatValue(raw) {
   if (raw === '5–6') {
     return (
-      <>
-        <CountUp target={5} duration={850} />–<CountUp target={6} duration={950} />
-      </>
+      <span className="inline-flex items-baseline gap-0.5">
+        <OdometerNumber target={5} duration={950} />
+        <span>–</span>
+        <OdometerNumber target={6} duration={1100} />
+      </span>
     )
   }
-  if (raw === '7') return <CountUp target={7} duration={950} />
-  if (raw === '>90%') return <CountUp target={90} duration={1250} prefix=">" suffix="%" />
-  if (raw === '3+') return <CountUp target={3} duration={900} suffix="+" />
+  if (raw === '7') return <OdometerNumber target={7} duration={1050} />
+  if (raw === '>90%') return <OdometerNumber target={90} duration={1250} prefix=">" suffix="%" />
+  if (raw === '3+') return <OdometerNumber target={3} duration={1000} suffix="+" />
   return raw
 }
+
+const heroHeadlineSegments = [
+  { text: 'Bimbingan Belajar Personal untuk ' },
+  { text: 'TK, SD, SMP, SMA', className: 'text-primary' },
+  { text: ' & Kursus Terapan' },
+]
 
 export function Hero() {
   return (
@@ -44,9 +52,7 @@ export function Hero() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal immediate variant="left" className="lg:col-span-7">
             <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.12]">
-              Bimbingan Belajar Personal untuk{' '}
-              <span className="text-primary">TK, SD, SMP, SMA</span> &amp; Kursus
-              Terapan
+              <TextDecode segments={heroHeadlineSegments} duration={1250} />
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
