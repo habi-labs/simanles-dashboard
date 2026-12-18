@@ -52,7 +52,7 @@ export function Hero() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal immediate variant="left" className="lg:col-span-7">
             <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.12]">
-              <TextDecode segments={heroHeadlineSegments} duration={1250} />
+              <TextDecode segments={heroHeadlineSegments} duration={2800} />
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">

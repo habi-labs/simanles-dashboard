@@ -3,12 +3,9 @@ import {
   BookOpen,
   Building2,
   Car,
-  ChevronLeft,
-  ChevronRight,
   Droplets,
   GraduationCap,
   Languages,
-  Layers,
   Library,
   MapPin,
   Monitor,
@@ -19,7 +16,6 @@ import {
   UserCheck,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
@@ -48,181 +44,6 @@ const facilityIconMap = {
   'Kamar Mandi': Droplets,
   Musolla: MoonStar,
   'Area Parkir': Car,
-}
-
-const facilityDetails = {
-  'Ruang Pembelajaran': 'Kelas nyaman berkapasitas 5–6 siswa agar fokus belajar terjaga.',
-  'Ruang Komputer': 'Perangkat praktik langsung untuk kursus Administrasi Komputer.',
-  'Ruang Instruktur': 'Area persiapan materi dan konsultasi akademik bersama tentor.',
-  'Ruang Lab Bahasa': 'Fasilitas penunjang praktik komunikasi & presentasi Bahasa Inggris.',
-  'Ruang Baca': 'Koleksi buku bacaan dan buku membaca Jilid 1–3 untuk siswa.',
-  Toilet: 'Kebersihan terjaga dengan jadwal piket dan kerja bakti rutin.',
-  'Kamar Mandi': 'Fasilitas sanitasi bersih dan terawat untuk seluruh peserta didik.',
-  Musolla: 'Sarana ibadah nyaman sekaligus mendukung program gratis mengaji.',
-  'Area Parkir': 'Lahan parkir aman dan tertata bagi pengantar maupun siswa.',
-}
-
-function FacilityToastStack() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [expanded, setExpanded] = useState(false)
-  const total = fasilitas.length
-
-  function nextToast() {
-    setActiveIndex((i) => (i + 1) % total)
-  }
-
-  function prevToast() {
-    setActiveIndex((i) => (i - 1 + total) % total)
-  }
-
-  const ordered = fasilitas.map((name, i) => ({
-    name,
-    originalIndex: i,
-    offset: (i - activeIndex + total) % total,
-  }))
-
-  return (
-    <div className="flex h-full flex-col justify-between gap-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-muted-foreground">
-          {expanded
-            ? 'Klik item untuk menyorot fasilitas'
-            : 'Klik kartu toast untuk geser fasilitas'}
-        </span>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="h-7 px-2.5 text-xs"
-          onClick={() => setExpanded((v) => !v)}
-        >
-          <Layers className="h-3.5 w-3.5" />
-          {expanded ? 'Tumpuk' : `Lihat Semua (${total})`}
-        </Button>
-      </div>
-
-      {expanded ? (
-        <div className="max-h-[300px] space-y-2 overflow-y-auto pr-1">
-          {fasilitas.map((item, idx) => {
-            const Icon = facilityIconMap[item] || GraduationCap
-            const isActive = idx === activeIndex
-            return (
-              <button
-                key={item}
-                type="button"
-                onClick={() => {
-                  setActiveIndex(idx)
-                  setExpanded(false)
-                }}
-                className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all cursor-pointer ${
-                  isActive
-                    ? 'border-brand/60 bg-secondary/60 shadow-xs'
-                    : 'bg-background hover:border-brand/40 hover:bg-secondary/30'
-                }`}
-              >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
-                  <Icon className="h-4 w-4" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-foreground">{item}</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
-                    {facilityDetails[item]}
-                  </p>
-                </div>
-              </button>
-            )
-          })}
-        </div>
-      ) : (
-        <div className="relative h-[230px] select-none">
-          {ordered
-            .filter((t) => t.offset < 5)
-            .sort((a, b) => b.offset - a.offset)
-            .map((toast) => {
-              const Icon = facilityIconMap[toast.name] || GraduationCap
-              const isFront = toast.offset === 0
-              const translateY = toast.offset * 16
-              const scale = 1 - toast.offset * 0.045
-              const opacity = 1 - toast.offset * 0.16
-
-              return (
-                <button
-                  key={toast.name}
-                  type="button"
-                  onClick={() => {
-                    if (isFront) nextToast()
-                    else setActiveIndex(toast.originalIndex)
-                  }}
-                  style={{
-                    zIndex: 20 - toast.offset,
-                    opacity,
-                    transform: `translateY(${translateY}px) scale(${scale})`,
-                    transition:
-                      'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease',
-                  }}
-                  className={`absolute inset-x-0 top-0 flex w-full items-start gap-3.5 rounded-xl border bg-card p-4 text-left origin-top cursor-pointer ${
-                    isFront
-                      ? 'border-brand/50 shadow-lg ring-1 ring-brand/15'
-                      : 'border-border/90 shadow-sm hover:border-brand/40'
-                  }`}
-                >
-                  <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                      isFront
-                        ? 'ssl-gradient text-white'
-                        : 'bg-secondary text-primary'
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-bold text-foreground">
-                        {toast.name}
-                      </p>
-                      <Badge variant="brand" className="text-[10px] shrink-0">
-                        {toast.originalIndex + 1}/{total}
-                      </Badge>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                      {facilityDetails[toast.name]}
-                    </p>
-                  </div>
-                </button>
-              )
-            })}
-        </div>
-      )}
-
-      <div className="flex items-center justify-between border-t pt-3">
-        <span className="text-xs font-medium text-primary">
-          {fasilitas[activeIndex]}
-        </span>
-        <div className="flex items-center gap-1.5">
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="h-8 w-8"
-            onClick={prevToast}
-            aria-label="Fasilitas sebelumnya"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="h-8 w-8"
-            onClick={nextToast}
-            aria-label="Fasilitas berikutnya"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-        </div>
-      </div>
-    </div>
-  )
 }
 
 function DirectorAvatar() {
@@ -345,7 +166,24 @@ export function TentangSection() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex-1 p-5">
-                <FacilityToastStack />
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {fasilitas.map((item, idx) => {
+                    const Icon = facilityIconMap[item] || GraduationCap
+                    return (
+                      <div
+                        key={item}
+                        className={`flex items-center gap-3 rounded-xl border bg-background px-3.5 py-3 text-sm font-medium text-foreground transition-colors hover:border-brand/50 hover:bg-secondary/35 ${
+                          idx === fasilitas.length - 1 ? 'sm:col-span-2' : ''
+                        }`}
+                      >
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        <span className="leading-snug">{item}</span>
+                      </div>
+                    )
+                  })}
+                </div>
               </CardContent>
             </Card>
           </div>
