@@ -246,7 +246,11 @@ export function PendaftaranKontakSection({ selectedProgram }) {
                 </div>
 
                     <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-                      <Button type="submit" size="lg" className="flex-1">
+                      <Button
+                        type="submit"
+                        size="lg"
+                        className="w-full sm:w-auto sm:flex-1"
+                      >
                         <Send className="h-4 w-4" />
                         Kirim Pendaftaran
                       </Button>
@@ -254,6 +258,7 @@ export function PendaftaranKontakSection({ selectedProgram }) {
                         type="button"
                         variant="outline"
                         size="lg"
+                        className="w-full sm:w-auto"
                         onClick={() => setForm(initialForm)}
                       >
                         Reset
@@ -452,7 +457,7 @@ export function PendaftaranKontakSection({ selectedProgram }) {
                 </div>
 
                 <div className="flex flex-col gap-2 sm:flex-row">
-                  <Button asChild className="flex-1">
+                  <Button asChild className="w-full sm:w-auto sm:flex-1">
                     <a
                       href={buildWhatsAppUrl(submittedData)}
                       target="_blank"
@@ -465,6 +470,7 @@ export function PendaftaranKontakSection({ selectedProgram }) {
                   <Button
                     type="button"
                     variant="outline"
+                    className="w-full sm:w-auto"
                     onClick={() => setSubmittedData(null)}
                   >
                     Tutup
