@@ -9,7 +9,6 @@ import { BeritaGaleriSection } from '@/components/BeritaGaleriSection'
 import { PendaftaranKontakSection } from '@/components/PendaftaranKontakSection'
 import { Footer } from '@/components/Footer'
 
-
 export default function App() {
   const [selectedProgram, setSelectedProgram] = useState('')
 
